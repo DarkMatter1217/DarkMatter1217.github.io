@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prabhjot Singh · Portfolio</title>
-<meta name="description" content="Prabhjot Singh: MSc Computer Science (Applied AI) student at the University of Ottawa. LLM and RAG systems, and a published paper on reducing hallucinations in RAG.">
+<meta name="description" content="Prabhjot Singh: Master of Computer Science (Applied AI, co-op) student at the University of Ottawa. LLM and RAG systems, and a published paper on reducing hallucinations in RAG.">
 <meta name="theme-color" content="#07060b">
 <meta property="og:title" content="Prabhjot Singh · Portfolio">
-<meta property="og:description" content="MSc CS (Applied AI) at uOttawa. LLM and RAG projects, published research on hallucination reduction.">
+<meta property="og:description" content="Master of Computer Science (Applied AI, co-op) at uOttawa. LLM and RAG projects, published research on reducing hallucinations.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23a855f7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'%3EPS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,6 +280,14 @@
   .fbtns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   @media (max-width: 760px) { .results { grid-template-columns: 1fr; } }
 
+  .fcard2 { margin-top: 14px; }
+  #logproof, #more-work { scroll-margin-top: 90px; }
+  .shot { margin: 0 0 22px; }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border-2); }
+  .shot figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+  .flist { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 8px; max-width: 900px; }
+  .flist b { color: var(--text); }
+  .lc .rrow { grid-template-columns: 64px 1fr 34px; }
   .fsub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
   .scard { border: 1px solid var(--border); background: linear-gradient(180deg, #110d1b, #0b0912); padding: 20px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.2s, box-shadow 0.2s; }
   .scard:hover { border-color: rgba(168, 85, 247, 0.65); box-shadow: 0 0 26px rgba(168, 85, 247, 0.15); }
@@ -413,7 +421,7 @@
         <div data-b="span.hello"><span class="hello">Hello, I&rsquo;m</span></div>
         <h1 class="nameblock" data-b="h1.name">PRABHJOT SINGH.</h1>
         <p class="role" data-b="p.role"><i class="dot live"></i>AI Engineer &amp; RAG Researcher</p>
-        <p class="intro" data-b="p.intro">I build <b>LLM and RAG systems</b> that check their own answers, one claim at a time. MSc Computer Science (Applied AI) at the <b>University of Ottawa</b>, with <b>published research</b> on reducing hallucinations in RAG.</p>
+        <p class="intro" data-b="p.intro">I build <b>LLM and RAG systems</b> that check their own answers, one claim at a time. I&rsquo;m doing a Master of Computer Science (Applied AI, co-op) at the <b>University of Ottawa</b> and have <b>published research</b> on reducing hallucinations in RAG.</p>
         <div class="cta" data-b="div.cta">
           <a class="btn link" href="Prabhjot_Singh_Resume.pdf" target="_blank" rel="noopener">Open resume &rarr;</a>
           <a class="btn" href="#flagship">Explore research</a>
@@ -424,6 +432,7 @@
           <div class="hstat"><b><span data-count="80">80</span>%</b><span>fewer false<br>&ldquo;supported&rdquo;</span></div>
           <div class="hstat"><b data-count="496">496</b><span>claims<br>hand-labeled</span></div>
           <div class="hstat"><b data-count="3">3</b><span>AI / ML<br>internships</span></div>
+          <div class="hstat"><b data-count="506">506</b><span>LeetCode<br>solved</span></div>
         </div>
       </div>
 
@@ -434,7 +443,7 @@
             <!-- profile.jpg is shown as-is (natural colours); if it is missing, the PS monogram shows instead. -->
             <img src="profile.jpg" width="900" height="990" alt="Portrait of Prabhjot Singh" onerror="this.remove()">
           </div>
-          <figcaption class="ptag"><i class="dot live"></i>Open to AI/ML co-op</figcaption>
+          <figcaption class="ptag"><i class="dot live"></i>Open to co-op from May 2027</figcaption>
         </figure>
       </div>
 
@@ -444,17 +453,17 @@
           <h3>ARA &middot; Claim Verification</h3>
           <p>Splits LLM answers into claims and checks each one against independent web evidence.</p>
         </a>
-        <a class="hcard" href="#flagship" data-b="card.02">
-          <div class="hc-top"><span>02.</span><em>Piloted</em></div>
-          <h3>MeowTutor AI</h3>
-          <p>AI tutor backend: OCR on notes, multi-query retrieval over Pinecone, generated quizzes. Used by 100 students.</p>
+        <a class="hcard" href="#logproof" data-b="card.02">
+          <div class="hc-top"><span>02.</span><em>In progress</em></div>
+          <h3>LogProof &middot; Log Failures</h3>
+          <p>Finds failing sessions in 11.2 million log lines and explains each one, citing the exact lines.</p>
         </a>
-        <a class="hcard" href="#flagship" data-b="card.03">
-          <div class="hc-top"><span>03.</span><em>Offline</em></div>
-          <h3>Persona Doc Analyzer</h3>
-          <p>Finds and summarizes the PDF sections that matter for a role, fully offline with TinyLlama and FAISS.</p>
+        <a class="hcard" href="#more-work" data-b="card.03">
+          <div class="hc-top"><span>03.</span><em>Course project</em></div>
+          <h3>Verify Before You Link</h3>
+          <p>Matches software requirements to the code behind them, using open models that run on a laptop.</p>
         </a>
-        <div class="stackline" data-b="row.stack"><span>Python</span><span>LangGraph</span><span>LangChain</span><span>FAISS</span><span>Pinecone</span><span>PyTorch</span><span>FastAPI</span><span>Docker</span></div>
+        <div class="stackline" data-b="row.stack"><span>Python</span><span>LangGraph</span><span>FAISS</span><span>PyTorch</span><span>scikit-learn</span><span>PostgreSQL</span><span>FastAPI</span><span>Docker</span></div>
       </div>
     </div>
   </div>
@@ -469,8 +478,9 @@
       <h2 data-b="h2.title">Background &amp; Philosophy</h2>
       <div class="about">
         <div class="bio">
-          <p data-b="p.bio">I&rsquo;m Prabhjot Singh, an MSc Computer Science student in the <b>Applied AI concentration at the University of Ottawa</b>. Before that I did a <b>BTech in Computer Software Engineering</b> at Delhi Technological University.</p>
-          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. Along the way I&rsquo;ve interned on legal-AI retrieval, semantic search APIs and customer segmentation.</p>
+          <p data-b="p.bio">I&rsquo;m Prabhjot Singh, a Master of Computer Science co-op student in the <b>Applied AI concentration at the University of Ottawa</b>. Before that I did a <b>BTech in Software Engineering</b> at Delhi Technological University.</p>
+          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. I&rsquo;m now building LogProof, which does the same for system logs: every explanation has to point to the log lines behind it.</p>
+          <p data-b="p.bio">I&rsquo;ve interned on legal-AI retrieval, semantic search APIs and customer segmentation. I also work freelance, checking code and answers written by AI models.</p>
           <blockquote data-b="quote">&ldquo;An AI answer should come with its evidence. If the evidence isn&rsquo;t there, the system should say so instead of guessing.&rdquo;</blockquote>
         </div>
         <div>
@@ -482,13 +492,13 @@
           <p class="sublabel" data-b="p.label">Education</p>
           <div class="edu" data-b="card.edu">
             <h3>University of Ottawa</h3>
-            <div>Master of Computer Science, Applied AI concentration</div>
-            <span class="when">SEP 2026 &mdash; MAY 2028 (EXPECTED)</span>
+            <div>Master of Computer Science (Co-op), Applied AI concentration</div>
+            <span class="when">SEP 2026 &ndash; PRESENT</span>
           </div>
           <div class="edu" data-b="card.edu">
             <h3>Delhi Technological University</h3>
-            <div>BTech, Computer Software Engineering &middot; CGPA 8.1/10</div>
-            <span class="when">JUN 2022 &mdash; MAY 2026</span>
+            <div>BTech, Software Engineering &middot; CGPA 8.1/10</div>
+            <span class="when">JUN 2022 &ndash; MAY 2026</span>
           </div>
         </div>
       </div>
@@ -499,16 +509,16 @@
   <section id="flagship">
     <div class="wrap">
       <p class="secindex" data-b="p.index">// 02.00 SEC._FLAGSHIP INDEX <em>[02 / 05]</em></p>
-      <p class="eyebrow" data-b="p.eyebrow">Research showcase</p>
+      <p class="eyebrow" data-b="p.eyebrow">Research and projects</p>
       <h2 data-b="h2.title">Flagship Work</h2>
-      <p class="lead" data-b="p.lead">Published research on making RAG answers checkable, and the systems I&rsquo;m proudest of.</p>
+      <p class="lead" data-b="p.lead">My published research on checking RAG answers, the project I&rsquo;m building now, and three others.</p>
 
       <article class="fcard" data-b="article.flagship">
         <div class="fhead" data-b="div.meta">
           <span class="ftag"><i class="dot live"></i>Published &middot; 2026</span>
           <span class="fmeta">Amity Journal of Computational Sciences &middot; Vol. 10, Issue 1</span>
         </div>
-        <h3 class="ft" data-b="h3.title">ARA &mdash; Claim-Level Verification for RAG</h3>
+        <h3 class="ft" data-b="h3.title">ARA: Claim-Level Verification for RAG</h3>
         <p class="fdesc" data-b="p.desc">RAG systems usually trust whatever they retrieve. ARA splits an answer into separate claims, searches the web for independent evidence on each one, and labels it SUPPORTED, CONTRADICTED or INSUFFICIENT. If it can&rsquo;t find support, it says so instead of guessing.</p>
         <div class="ftiles" data-b="grid.stats">
           <div class="tile"><b><span data-count="80">80</span>%</b><span>fewer false &ldquo;supported&rdquo; labels</span></div>
@@ -551,7 +561,44 @@
         </div>
       </article>
 
-      <div class="fsub">
+      <article class="fcard fcard2" id="logproof" data-b="article.logproof">
+        <div class="fhead" data-b="div.meta">
+          <span class="ftag"><i class="dot live"></i>In progress &middot; since Nov 2026</span>
+          <span class="fmeta">Own project &middot; runs locally, code not public yet</span>
+        </div>
+        <h3 class="ft" data-b="h3.title">LogProof: Explaining Log Failures With Evidence</h3>
+        <p class="fdesc" data-b="p.desc">LogProof reads system logs, flags the sessions that failed and has a language model explain why. Each sentence must cite the log lines behind it. A set of rules then reads those lines back from the database and hides any claim they don&rsquo;t support.</p>
+        <div class="ftiles" data-b="grid.stats">
+          <div class="tile"><b>11.2M</b><span>log lines loaded into PostgreSQL</span></div>
+          <div class="tile"><b>0.969</b><span>F1 on log patterns not seen in training</span></div>
+          <div class="tile"><b>~<span data-count="75">75</span>%</b><span>fewer unsupported claims (early estimate)</span></div>
+          <div class="tile"><b>3.8 ms</b><span>median API time to check one session</span></div>
+        </div>
+        <figure class="shot" data-b="img.logproof">
+          <a href="logproof-demo.png" target="_blank" rel="noopener"><img src="logproof-demo.png" width="1280" height="900" loading="lazy" alt="LogProof demo page. Four claims are marked supported and list the log lines they cite. A fifth claim, guessing at a disk failure, is crossed out and hidden."></a>
+          <figcaption>The model guessed at a disk failure. No log line showed one, so the claim was hidden.</figcaption>
+        </figure>
+        <ul class="flist" data-b="ul.steps">
+          <li><b>Load:</b> all 11,175,629 lines of the public HDFS dataset, grouped into 575,061 sessions, with 52 message templates found by Drain3.</li>
+          <li><b>Detect:</b> four models tracked in MLflow. In a random split, 99.95% of test sessions repeat a pattern from training, so I also split by time. The decision tree scored F1 0.998 there, and 0.969 on the 710 sessions with new patterns.</li>
+          <li><b>Explain and check:</b> on 100 failed sessions, unsupported claims fell from about 1.9 to 0.5 per explanation compared with the same model on its own.</li>
+          <li><b>Run:</b> the database, a FastAPI service and a log replay worker start with one Docker Compose command.</li>
+        </ul>
+        <p class="note" data-b="p.note">The claim numbers are estimates from 50 claims labelled by an AI assistant, not by a person. The checker still makes mistakes: of 25 claims it accepted, 18 were really supported. Improving it is the next step.</p>
+      </article>
+
+      <div class="fsub" id="more-work">
+        <article class="scard" data-b="card.flagship">
+          <span class="stag">uOttawa course project // Team of 2</span>
+          <h3>Verify Before You Link</h3>
+          <p>Finds the code that implements each software requirement, using free models on a laptop instead of GPT-4o.</p>
+          <ul>
+            <li>Repeated a 2025 study (LiSSA) with Qwen2.5-Coder-14B: F1 0.346, against 0.356 for GPT-4o with the same prompt.</li>
+            <li>Adding labelled examples to the prompt raised F1 from 0.249 to 0.322 on 205 test requirements.</li>
+            <li>Checking the model&rsquo;s reasons claim by claim did not help: it lowered F1.</li>
+          </ul>
+          <div class="sfoot"><span class="chips"><span class="chipm">Ollama</span><span class="chipm">Qwen</span></span><a href="https://github.com/DarkMatter1217/verify-before-you-link" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+        </article>
         <article class="scard" data-b="card.flagship">
           <span class="stag">Team project // Backend</span>
           <h3>MeowTutor AI</h3>
@@ -573,17 +620,6 @@
             <li>Runs completely offline inside Docker.</li>
           </ul>
           <div class="sfoot"><span class="chips"><span class="chipm">FAISS</span><span class="chipm">TinyLlama</span></span><a href="https://github.com/DarkMatter1217/Adobe_1B" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-        </article>
-        <article class="scard" data-b="card.flagship">
-          <span class="stag">Adobe Hackathon // Round 1A</span>
-          <h3>PDF Outline Extractor</h3>
-          <p>Pulls the title and H1, H2, H3 headings out of any PDF and saves the outline as JSON.</p>
-          <ul>
-            <li>Title from the largest font on the first page.</li>
-            <li>Heading levels from the font size hierarchy, skipping bullets and long lines.</li>
-            <li>Packaged as a Docker container, as the problem statement required.</li>
-          </ul>
-          <div class="sfoot"><span class="chips"><span class="chipm">PyMuPDF</span><span class="chipm">Docker</span></span><a href="https://github.com/DarkMatter1217/Adobe_1A" target="_blank" rel="noopener">GitHub &#8599;</a></div>
         </article>
       </div>
     </div>
@@ -610,17 +646,34 @@
       <div class="exp">
         <div class="tl">
           <div class="titem" data-b="log.01">
-            <span class="when">NOV 2025 &mdash; JAN 2026</span>
-            <h3>AI Intern, Infosys Springboard</h3>
-            <div class="where">Virtual Internship Program &middot; Remote</div>
+            <span class="when">JUN 2026 &ndash; PRESENT</span>
+            <h3>Coding Expert (Freelance), DataAnnotation.tech</h3>
+            <div class="where">Remote</div>
+            <ul>
+              <li>Check each step AI coding agents take, and their final results, for correctness.</li>
+              <li>Write test cases and scoring guides for coding tasks, and rank AI models&rsquo; answers in English and Hindi.</li>
+            </ul>
+          </div>
+          <div class="titem" data-b="log.02">
+            <span class="when">MAY 2026 &ndash; OCT 2026</span>
+            <h3>AI Trainer, Coding Expert (Freelance), Scale AI</h3>
+            <div class="where">Remote</div>
+            <ul>
+              <li>Reviewed Python code and technical answers written by AI models for correctness and quality.</li>
+              <li>Wrote test cases for unusual inputs, then improved weak answers with follow-up prompts.</li>
+            </ul>
+          </div>
+          <div class="titem" data-b="log.03">
+            <span class="when">NOV 2025 &ndash; JAN 2026</span>
+            <h3>AI Intern, Infosys</h3>
             <ul>
               <li>Built an LLM-based legal advice assistant on web-scraped legal sources that I cleaned and organized for retrieval.</li>
               <li>Scored sources for reliability (government 1.0, established outlets 0.5, blogs and forums 0.2, unknown 0) to favor trusted ones.</li>
               <li>Improved answer accuracy by <b>about 23%</b> by refining prompts and retrieval.</li>
             </ul>
           </div>
-          <div class="titem" data-b="log.02">
-            <span class="when">JUL 2025 &mdash; AUG 2025</span>
+          <div class="titem" data-b="log.04">
+            <span class="when">JUL 2025 &ndash; AUG 2025</span>
             <h3>AI and Prompt Engineering Intern, VaultOfCodes</h3>
             <div class="where">Remote</div>
             <ul>
@@ -628,8 +681,8 @@
               <li>Wrote a Python pipeline that extracts and processes text from PDF documents automatically.</li>
             </ul>
           </div>
-          <div class="titem" data-b="log.03">
-            <span class="when">JUN 2025 &mdash; AUG 2025</span>
+          <div class="titem" data-b="log.05">
+            <span class="when">JUN 2025 &ndash; AUG 2025</span>
             <h3>Data Science Intern, AltQube</h3>
             <div class="where">Bengaluru, India</div>
             <ul>
@@ -637,8 +690,8 @@
               <li>Improved cluster quality by <b>about 12%</b> (Silhouette Score) by switching from K-Means to DBSCAN.</li>
             </ul>
           </div>
-          <div class="titem" data-b="log.04">
-            <span class="when">JAN 2023 &mdash; APR 2023</span>
+          <div class="titem" data-b="log.06">
+            <span class="when">JAN 2023 &ndash; APR 2023</span>
             <h3>Volunteer Mentor, Desh Ke Mentor</h3>
             <div class="where">Government of NCT of Delhi</div>
             <ul><li>Mentored high school students one on one about choosing their academic stream and planning their careers.</li></ul>
@@ -647,6 +700,25 @@
         <div>
           <div id="skillGroups"></div>
           <div class="used" id="used" data-b="p.hint">Hover or tap a skill with a number to see which projects use it.</div>
+        </div>
+      </div>
+      <p class="sublabel" data-b="p.label" style="margin-top:48px">Problem solving</p>
+      <div class="results lc" data-b="card.leetcode">
+        <div class="rcard">
+          <h5>506 LeetCode problems solved</h5>
+          <div class="sub">By difficulty, as of December 21, 2026.</div>
+          <div class="rrow"><span>Easy</span><span class="bar"><i style="--w:35%;--c:var(--base)"></i></span><b>177</b></div>
+          <div class="rrow"><span>Medium</span><span class="bar ara"><i style="--w:56.3%;--c:var(--accent)"></i></span><b>285</b></div>
+          <div class="rrow"><span>Hard</span><span class="bar ara"><i style="--w:8.7%;--c:var(--accent-hi)"></i></span><b>44</b></div>
+          <div class="sub" style="margin:14px 0 0">Also earned the 100 Days Badge 2025.</div>
+        </div>
+        <div class="rcard">
+          <h5>What I use</h5>
+          <div class="sub">Problems solved in each.</div>
+          <div class="chips"><span class="chipm">Python 470</span><span class="chipm">MySQL 21</span><span class="chipm">pandas 15</span></div>
+          <div class="sub" style="margin-top:14px">Topics I&rsquo;ve practised most.</div>
+          <div class="chips"><span class="chipm">Arrays 266</span><span class="chipm">Hash tables 106</span><span class="chipm">Strings 98</span><span class="chipm">Dynamic programming 71</span></div>
+          <div class="fbtns" style="margin-top:16px"><a class="btn" href="https://leetcode.com/u/prabhjot96439/" target="_blank" rel="noopener">LeetCode profile &#8599;</a></div>
         </div>
       </div>
       <p class="sublabel" data-b="p.label" style="margin-top:48px">Certifications and achievements</p>
@@ -668,7 +740,7 @@
       <div class="cpanel" data-b="div.contact">
         <p class="eyebrow" data-b="p.eyebrow">Direct connect</p>
         <h2 data-b="h2.title">Let&rsquo;s Build Something Trustworthy.</h2>
-        <p data-b="p.lead">I&rsquo;m based in Ottawa and looking for AI/ML co-op and internship roles. Email is the best way to reach me.</p>
+        <p data-b="p.lead">I&rsquo;m based in Ottawa and looking for a co-op in AI, data or software that starts in May 2027. Email is the best way to reach me.</p>
         <div class="cmail" data-b="div.email">
           <code>prabhjot96439@gmail.com</code>
           <button class="btn solid" type="button" data-copy="prabhjot96439@gmail.com"><svg class="i" viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z"/></svg>Copy email address</button>
@@ -677,6 +749,7 @@
           <a class="clink" href="https://github.com/DarkMatter1217" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>github.com/DarkMatter1217</a>
           <a class="clink" href="https://www.linkedin.com/in/prabhjot-singh-56810a270/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7z"/></svg>in/prabhjot-singh</a>
           <a class="clink" href="Prabhjot_Singh_Resume.pdf" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h8v2H8z"/></svg>Resume (PDF)</a>
+          <a class="clink" href="https://leetcode.com/u/prabhjot96439/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M8.7 7.3 4 12l4.7 4.7 1.4-1.4L6.8 12l3.3-3.3zm6.6 0-1.4 1.4 3.3 3.3-3.3 3.3 1.4 1.4L20 12z"/></svg>leetcode/prabhjot96439</a>
         </div>
       </div>
       <div class="foot"><span>&copy; 2026 Prabhjot Singh &middot; Ottawa, Canada</span><span>Press <kbd>Ctrl</kbd> <kbd>K</kbd> to jump anywhere</span></div>
@@ -732,6 +805,18 @@
       tags: ["LangGraph", "FAISS", "bge-m3", "Chainlit"],
       bullets: ["LangGraph pipeline: claim extraction, query writing, web search, source filtering, verdict.", "Evidence stored as BAAI/bge-m3 embeddings in FAISS; low-quality websites are filtered out.", "On 496 hand-labeled claims: 289 down to 56 false “supported” labels compared to a standard RAG setup.", "Chainlit chat UI with chat, summarize and verify modes."],
       links: [["GitHub", "https://github.com/DarkMatter1217/ARA"], ["Paper (PDF)", PAPER]] },
+    { id: "logproof", title: "LogProof: Explaining Log Failures With Evidence", label: "Own project · in progress", cat: ["llm", "ml"],
+      metric: "11.2M log lines",
+      short: "Flags failing sessions in system logs and explains each one in sentences that cite the exact log lines.",
+      tags: ["PostgreSQL", "FastAPI", "MLflow", "Docker"],
+      bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "Early estimate on 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker.", "Runs locally with Docker Compose. The code is not public yet."],
+      links: [["Read more", "#logproof"]] },
+    { id: "verify", title: "Verify Before You Link", label: "uOttawa course project · team of 2 · Fall 2026", cat: ["research", "llm"],
+      metric: "F1 0.346 vs. GPT-4o 0.356",
+      short: "Finds the code that implements each software requirement, using free models that run on a laptop.",
+      tags: ["Ollama", "Qwen", "Llama", "Python"],
+      bullets: ["Repeated LiSSA (ICSE 2025) with Qwen2.5-Coder-14B and Llama-3.1-8B in place of GPT-4o, on three benchmark projects.", "Wrote a Python test harness to compare prompt changes on 205 test requirements.", "Labelled examples raised Qwen's F1 from 0.249 to 0.322 (Wilcoxon test, corrected p = 0.0002).", "Checking the model's reasons claim by claim lowered F1, so it did not help here."],
+      links: [["GitHub", "https://github.com/DarkMatter1217/verify-before-you-link"]] },
     { id: "meow", title: "MeowTutor AI", label: "Team project · I built the backend", cat: ["llm"],
       metric: "Piloted with 100 students",
       short: "An AI tutor that reads your notes and quizzes you on them.",
@@ -750,6 +835,12 @@
       tags: ["PyMuPDF", "Docker"],
       bullets: ["Finds the title from the largest font on the first page.", "Detects heading levels from the font size hierarchy, with filters to skip bullets and long lines.", "Outputs headings with levels and page numbers as JSON.", "Packaged as a Docker container, as the problem statement required."],
       links: [["GitHub", "https://github.com/DarkMatter1217/Adobe_1A"]] },
+    { id: "spark", title: "Retail Demand Forecasting", label: "Sparkathon 2025 · team project, I did the data and fine-tuning", cat: ["hack", "llm"],
+      metric: "LoRA fine-tuning",
+      short: "Fine-tuned a small language model to forecast how much of each product a store will need over the next 7 days.",
+      tags: ["PyTorch", "PEFT", "TinyLlama"],
+      bullets: ["Turned inventory records into training examples.", "Fine-tuned TinyLlama 1.1B with LoRA for 3 epochs (6,486 steps). Training loss went from 1.34 to 0.45.", "A teammate's stock allocator used the forecasts.", "We did not measure forecast accuracy on held-out data. The code is private."],
+      links: [] },
     { id: "quora", title: "Quora Duplicate Questions", label: "NLP", cat: ["ml"],
       metric: "79.4% accuracy",
       short: "Predicts whether two Quora questions are asking the same thing, with a small Streamlit app.",
@@ -782,10 +873,10 @@
   ];
 
   var skills = [
-    ["Languages", [["Python", ["ara", "meow", "a1a", "a1b", "quora", "senti", "house"]], ["C++"], ["C"]]],
-    ["LLMs and retrieval", [["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b"]], ["TinyLlama", ["a1b"]], ["PyTorch"]]],
-    ["Machine learning and data", [["scikit-learn", ["quora", "senti", "house"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"]]],
-    ["Apps and tools", [["Docker", ["a1a", "a1b"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["FastAPI"], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
+    ["Languages", [["Python", ["ara", "logproof", "verify", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["C++"], ["C"]]],
+    ["LLMs and retrieval", [["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
+    ["Machine learning and data", [["scikit-learn", ["logproof", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"]]],
+    ["Apps and tools", [["Docker", ["logproof", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
   ];
   var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -841,8 +932,8 @@
   projects.forEach(function (p, i) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "mcard"; b.setAttribute("data-id", p.id);
-    b.setAttribute("data-b", "card.sys-0" + (i + 1));
-    b.innerHTML = '<div class="mtop"><span class="mtag">' + esc(catName[p.cat[0]]) + '</span><span class="mid">SYS-0' + (i + 1) + "</span></div>" +
+    b.setAttribute("data-b", "card.sys-" + (i < 9 ? "0" : "") + (i + 1));
+    b.innerHTML = '<div class="mtop"><span class="mtag">' + esc(catName[p.cat[0]]) + '</span><span class="mid">SYS-' + (i < 9 ? "0" : "") + (i + 1) + "</span></div>" +
       "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + '</p><span class="mmetric">' + esc(p.metric) + "</span>" +
       '<div class="chips">' + p.tags.map(function (t) { return '<span class="chipm">' + esc(t) + "</span>"; }).join("") + "</div>" +
       '<span class="more">VIEW DETAILS &rarr;</span>';
@@ -858,11 +949,11 @@
     $("#mTitle").textContent = p.title;
     $("#mBody").innerHTML = "<p style='margin:4px 0 0'>" + esc(p.short) + "</p><ul>" + p.bullets.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
       '<div class="chips" style="margin-bottom:18px">' + p.tags.map(function (t) { return '<span class="chipm">' + esc(t) + "</span>"; }).join("") + "</div>" +
-      '<div class="fbtns" style="margin-top:0">' + p.links.map(function (l, k) { return '<a class="btn' + (k === 0 ? " solid" : "") + '" href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + " &#8599;</a>"; }).join("") + "</div>";
+      '<div class="fbtns" style="margin-top:0">' + p.links.map(function (l, k) { var here = l[1].charAt(0) === "#"; return '<a class="btn' + (k === 0 ? " solid" : "") + '" href="' + l[1] + '"' + (here ? " data-close" : ' target="_blank" rel="noopener"') + ">" + esc(l[0]) + (here ? " &rarr;</a>" : " &#8599;</a>"); }).join("") + "</div>";
     if (modal.showModal) modal.showModal(); else modal.setAttribute("open", "");
   }
   $("#mClose").addEventListener("click", function () { modal.close(); });
-  modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.closest("[data-close]")) modal.close(); });
 
   // Skills
   var sgWrap = $("#skillGroups"), used = $("#used"), activeSkill = null;
@@ -1246,12 +1337,14 @@
     ["About", "Section", function () { go("#about"); }],
     ["Flagship: ARA", "Section", function () { go("#flagship"); }],
     ["Play the ARA pipeline", "Action", function () { go("#flagship"); setTimeout(function () { $("#playBtn").click(); }, 500); }],
+    ["LogProof", "Section", function () { go("#logproof"); }],
     ["Systems Matrix", "Section", function () { go("#matrix"); }],
     ["Experience & Skills", "Section", function () { go("#experience"); }],
     ["Contact", "Section", function () { go("#contact"); }],
     ["Open resume (PDF)", "Link", function () { window.open("Prabhjot_Singh_Resume.pdf", "_blank"); }],
     ["Read the paper", "Link", function () { window.open(PAPER, "_blank"); }],
     ["GitHub", "Link", function () { window.open("https://github.com/DarkMatter1217", "_blank"); }],
+    ["LeetCode", "Link", function () { window.open("https://leetcode.com/u/prabhjot96439/", "_blank"); }],
     ["LinkedIn", "Link", function () { window.open("https://www.linkedin.com/in/prabhjot-singh-56810a270/", "_blank"); }],
     ["Copy email", "Action", function () { copy("prabhjot96439@gmail.com"); }]
   ];
