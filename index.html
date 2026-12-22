@@ -77,7 +77,8 @@
   .ag { position: absolute; left: 0; top: 0; width: 16px; height: 21px; will-change: transform; transition: opacity 0.6s; }
   .ag svg { display: block; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7)); }
   #swarm.off .ag { opacity: 0 !important; }
-  #swarm.calm .ag { opacity: 0.55; }
+  .ag.idle { opacity: 0.7; }
+  .ag.spare { opacity: 0 !important; }
   .ghost { position: absolute; border: 1px dashed rgba(90, 162, 255, 0.35); background: rgba(255, 255, 255, 0.012); transition: opacity 0.3s; }
   .sbox { position: absolute; border: 1.5px solid var(--sel); background: rgba(255, 255, 255, 0.045); overflow: visible; transition: opacity 0.35s; }
   .sbox::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.07) 50%, transparent 80%); background-size: 220% 100%; animation: shimmer 1s linear infinite; }
@@ -454,7 +455,7 @@
           <p>Splits LLM answers into claims and checks each one against independent web evidence.</p>
         </a>
         <a class="hcard" href="#logproof" data-b="card.02">
-          <div class="hc-top"><span>02.</span><em>In progress</em></div>
+          <div class="hc-top"><span>02.</span><em>Own project</em></div>
           <h3>LogProof &middot; Log Failures</h3>
           <p>Finds failing sessions in 11.2 million log lines and explains each one, citing the exact lines.</p>
         </a>
@@ -479,7 +480,7 @@
       <div class="about">
         <div class="bio">
           <p data-b="p.bio">I&rsquo;m Prabhjot Singh, a Master of Computer Science co-op student in the <b>Applied AI concentration at the University of Ottawa</b>. Before that I did a <b>BTech in Software Engineering</b> at Delhi Technological University.</p>
-          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. I&rsquo;m now building LogProof, which does the same for system logs: every explanation has to point to the log lines behind it.</p>
+          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. In December 2026 I finished <b>LogProof</b>, which does the same for system logs: every explanation has to point to the log lines behind it.</p>
           <p data-b="p.bio">I&rsquo;ve interned on legal-AI retrieval, semantic search APIs and customer segmentation. I also work freelance, checking code and answers written by AI models.</p>
           <blockquote data-b="quote">&ldquo;An AI answer should come with its evidence. If the evidence isn&rsquo;t there, the system should say so instead of guessing.&rdquo;</blockquote>
         </div>
@@ -563,16 +564,16 @@
 
       <article class="fcard fcard2" id="logproof" data-b="article.logproof">
         <div class="fhead" data-b="div.meta">
-          <span class="ftag"><i class="dot live"></i>In progress &middot; since Nov 2026</span>
-          <span class="fmeta">Own project &middot; runs locally, code not public yet</span>
+          <span class="ftag"><i class="dot live"></i>Finished &middot; Nov to Dec 2026</span>
+          <span class="fmeta">Own project &middot; code not public yet</span>
         </div>
         <h3 class="ft" data-b="h3.title">LogProof: Explaining Log Failures With Evidence</h3>
         <p class="fdesc" data-b="p.desc">LogProof reads system logs, flags the sessions that failed and has a language model explain why. Each sentence must cite the log lines behind it. A set of rules then reads those lines back from the database and hides any claim they don&rsquo;t support.</p>
         <div class="ftiles" data-b="grid.stats">
           <div class="tile"><b>11.2M</b><span>log lines loaded into PostgreSQL</span></div>
           <div class="tile"><b>0.969</b><span>F1 on log patterns not seen in training</span></div>
-          <div class="tile"><b>~<span data-count="75">75</span>%</b><span>fewer unsupported claims (early estimate)</span></div>
-          <div class="tile"><b>3.8 ms</b><span>median API time to check one session</span></div>
+          <div class="tile"><b>~<span data-count="75">75</span>%</b><span>fewer unsupported claims (estimate)</span></div>
+          <div class="tile"><b>3.8 ms</b><span>median time to check one session, on a laptop</span></div>
         </div>
         <figure class="shot" data-b="img.logproof">
           <a href="logproof-demo.png" target="_blank" rel="noopener"><img src="logproof-demo.png" width="1280" height="900" loading="lazy" alt="LogProof demo page. Four claims are marked supported and list the log lines they cite. A fifth claim, guessing at a disk failure, is crossed out and hidden."></a>
@@ -582,9 +583,11 @@
           <li><b>Load:</b> all 11,175,629 lines of the public HDFS dataset, grouped into 575,061 sessions, with 52 message templates found by Drain3.</li>
           <li><b>Detect:</b> four models tracked in MLflow. In a random split, 99.95% of test sessions repeat a pattern from training, so I also split by time. The decision tree scored F1 0.998 there, and 0.969 on the 710 sessions with new patterns.</li>
           <li><b>Explain and check:</b> on 100 failed sessions, unsupported claims fell from about 1.9 to 0.5 per explanation compared with the same model on its own.</li>
-          <li><b>Run:</b> the database, a FastAPI service and a log replay worker start with one Docker Compose command.</li>
+          <li><b>Compare models:</b> I ran the same 100 sessions on Amazon Bedrock with Qwen3 32B. The checker accepted 79% of its cited claims, against 47% for the smaller model on my laptop. Each answer took 1.3 s instead of 21 s, and the whole run cost about $0.11.</li>
+          <li><b>Run:</b> the database, a FastAPI service and a log replay worker start with one Docker Compose command. GitHub Actions runs linting, 105 tests, a secret scan and the image build on every push.</li>
+          <li><b>Test on AWS:</b> I ran it on AWS for a short test (ECS Fargate, RDS, S3, Bedrock and CloudWatch). Checking a session took 54 ms (median) and the test cost under 10 cents. I deleted everything afterwards.</li>
         </ul>
-        <p class="note" data-b="p.note">The claim numbers are estimates from 50 claims labelled by an AI assistant, not by a person. The checker still makes mistakes: of 25 claims it accepted, 18 were really supported. Improving it is the next step.</p>
+        <p class="note" data-b="p.note">The ~75% is an estimate from 50 labelled claims. The checker still makes mistakes: of 25 claims it accepted, 18 were really supported. The 79% and 47% are the checker&rsquo;s own verdicts, not corrected with labels.</p>
       </article>
 
       <div class="fsub" id="more-work">
@@ -805,11 +808,11 @@
       tags: ["LangGraph", "FAISS", "bge-m3", "Chainlit"],
       bullets: ["LangGraph pipeline: claim extraction, query writing, web search, source filtering, verdict.", "Evidence stored as BAAI/bge-m3 embeddings in FAISS; low-quality websites are filtered out.", "On 496 hand-labeled claims: 289 down to 56 false “supported” labels compared to a standard RAG setup.", "Chainlit chat UI with chat, summarize and verify modes."],
       links: [["GitHub", "https://github.com/DarkMatter1217/ARA"], ["Paper (PDF)", PAPER]] },
-    { id: "logproof", title: "LogProof: Explaining Log Failures With Evidence", label: "Own project · in progress", cat: ["llm", "ml"],
+    { id: "logproof", title: "LogProof: Explaining Log Failures With Evidence", label: "Own project · Nov to Dec 2026", cat: ["llm", "ml"],
       metric: "11.2M log lines",
       short: "Flags failing sessions in system logs and explains each one in sentences that cite the exact log lines.",
-      tags: ["PostgreSQL", "FastAPI", "MLflow", "Docker"],
-      bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "Early estimate on 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker.", "Runs locally with Docker Compose. The code is not public yet."],
+      tags: ["PostgreSQL", "FastAPI", "MLflow", "Docker", "AWS"],
+      bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "On 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker (estimate from 50 labelled claims).", "Ran on AWS for a short test (ECS Fargate, RDS, S3, Bedrock, CloudWatch): 54 ms median to check a session.", "Starts with one Docker Compose command; GitHub Actions runs 105 tests on every push. The code is not public yet."],
       links: [["Read more", "#logproof"]] },
     { id: "verify", title: "Verify Before You Link", label: "uOttawa course project · team of 2 · Fall 2026", cat: ["research", "llm"],
       metric: "F1 0.346 vs. GPT-4o 0.356",
@@ -873,10 +876,10 @@
   ];
 
   var skills = [
-    ["Languages", [["Python", ["ara", "logproof", "verify", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["C++"], ["C"]]],
+    ["Languages", [["Python", ["ara", "logproof", "verify", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
     ["LLMs and retrieval", [["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
     ["Machine learning and data", [["scikit-learn", ["logproof", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"]]],
-    ["Apps and tools", [["Docker", ["logproof", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
+    ["Apps and tools", [["Docker", ["logproof", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["AWS", ["logproof"]], ["pytest", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
   ];
   var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -1074,13 +1077,13 @@
   if (!BUILD) counters.forEach(function (c) { setCount(c, c.getAttribute("data-count")); });
 
   function initSwarm() {
-    var layer = $("#swarm"), core = $("#scanCore"), dock = $("#dock");
+    var wrap = $(".hero .wrap"), layer = $("#swarm"), core = $("#scanCore"), dock = $("#dock");
     var dockMsg = $("#dockMsg"), dockBar = $("#dockBar"), traceBtn = $("#traceBtn"), skipBtn = $("#skipBtn"), replayBtn = $("#replayBtn"), eyeBtn = $("#eyeBtn");
     var COLORS = ["#f472b6", "#facc15", "#4ade80", "#22d3ee", "#f5f3ff", "#fb923c", "#c084fc", "#60a5fa", "#a3e635", "#fda4af", "#5eead4", "#fde68a", "#e879f9", "#93c5fd", "#86efac", "#fca5a5", "#d8b4fe", "#67e8f9"];
     var NA = window.innerWidth < 720 ? 10 : 18;
     var targets = $$("[data-b]");
     var total = targets.length, built = 0;
-    var phase = "idle", tracing = false, t0 = 0, lastTick = 0, formUntil = 0, calmT = null;
+    var phase = "idle", tracing = false, t0 = 0, lastTick = 0, scanT = null;
     var agents = [];
 
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -1139,9 +1142,9 @@
       } else runCounts(el);
     }
 
-    // Jobs: fly to the block, drag a selection box across it, then reveal it
+    // Jobs: fly to the block, then drag a selection box across it while it fades in
     function assign(a, el, r) {
-      el._s = 1;
+      el._s = 1; a.el.classList.remove("idle", "spare");
       a.job = { el: el, phase: "fly" };
       var dist = Math.hypot(r.x - a.x, r.y - a.y);
       moveTo(a, r.x, r.y, Math.max(220, Math.min(760, dist * 0.45)), rnd(-0.5, 0.5) * Math.min(160, dist * 0.3), function () { startDraw(a); });
@@ -1156,13 +1159,13 @@
       layer.appendChild(box);
       j.box = box; j.phase = "draw"; j.t0 = performance.now();
       j.d = 320 + Math.min(440, (j.r.w + j.r.h) / 6);
+      reveal(j.el, false);
       j.hold = rnd(110, 260);
     }
     function finish(a, now) {
       var j = a.job;
-      reveal(j.el, false);
       var box = j.box; box.classList.add("out"); setTimeout(function () { box.remove(); }, 400);
-      a.job = null; a.readyAt = now + rnd(60, 260);
+      a.job = null; a.restUntil = 0; a.readyAt = now + rnd(60, 260);
     }
     function cancelJobs() {
       agents.forEach(function (a) {
@@ -1216,10 +1219,24 @@
     // Scroll without the page's smooth-scroll setting getting in the way
     function jump(y) { root.style.scrollBehavior = "auto"; window.scrollTo(0, y); root.style.scrollBehavior = ""; }
 
+    // Idle spot: a slot in the empty margin left or right of the content, never over it
+    function park(a, W, sy, H) {
+      var k = a.id - 1, slot = k >> 1, room = wrap.getBoundingClientRect().left + parseFloat(getComputedStyle(wrap).paddingLeft);
+      var n = room < 70 ? 3 : Math.ceil(NA / 2), lo = room < 70 ? 5 : 26, hi = Math.max(lo, room - 30);
+      a.el.classList.add("idle"); a.el.classList.toggle("spare", slot >= n);
+      var x = rnd(lo, hi), y = sy + H * (0.1 + 0.8 * ((slot % n) + rnd(0.15, 0.85)) / n);
+      if (k % 2) x = W - 16 - x;
+      if (a.y < sy - 21 || a.y > sy + H) { a.x = x; a.y = a.y < sy ? sy - 21 : sy + H; }
+      var far = Math.hypot(x - a.x, y - a.y) > 200;
+      moveTo(a, x, y, far ? rnd(700, 1100) : rnd(1800, 3000), 0, function () { a.restUntil = performance.now() + rnd(1500, 5000); });
+    }
+    function sendHome() { agents.forEach(function (a) { if (!a.job) { a.tw = null; a.restUntil = 0; } }); }
+    window.addEventListener("resize", sendHome);
+
     function frame(now) {
       if (now - lastTick > 110) { lastTick = now; tick(now); }
       if (tracing && phase === "build") autoScroll();
-      var W = vw(), sy = window.scrollY, H = window.innerHeight;
+      var W = vw(), sy = window.scrollY, H = window.innerHeight, maxY = document.body.offsetHeight - 21;
       for (var i = 0; i < agents.length; i++) {
         var a = agents[i], j = a.job;
         if (j && j.phase === "draw") {
@@ -1234,16 +1251,17 @@
           var dx = tw.tx - tw.sx, dy = tw.ty - tw.sy, len = Math.hypot(dx, dy) || 1, off = Math.sin(Math.PI * p) * tw.arc;
           a.x = tw.sx + dx * q - (dy / len) * off; a.y = tw.sy + dy * q + (dx / len) * off;
           if (p >= 1) { var dn = tw.done; a.tw = null; if (dn) dn(); }
-        } else if (phase === "scan" || now < formUntil) {
-          // orbit: around the scan core while scanning, in a ring formation when finished
-          a.ang += phase === "scan" ? 0.03 : 0.012;
-          var cx = phase === "scan" ? W / 2 : W * 0.82, cy = sy + H * (phase === "scan" ? 0.5 : 0.42), R = phase === "scan" ? a.rad : 52 + (i % 2) * 14;
-          a.x += (cx + Math.cos(a.ang) * R - a.x) * 0.09; a.y += (cy + Math.sin(a.ang) * R * 0.85 - a.y) * 0.09;
-        } else if (!j && now > a.restUntil) {
-          // idle wander inside the current viewport
-          moveTo(a, rnd(0.06, 0.92) * W, sy + rnd(0.1, 0.88) * H, rnd(1600, 3400), rnd(-90, 90), function () { a.restUntil = performance.now() + rnd(200, 1600); });
+        } else if (phase === "scan") {
+          // orbit around the scan core
+          a.ang += 0.03;
+          a.x += (W / 2 + Math.cos(a.ang) * a.rad - a.x) * 0.09; a.y += (sy + H * 0.5 + Math.sin(a.ang) * a.rad * 0.85 - a.y) * 0.09;
         }
-        a.x = Math.max(0, Math.min(W - 18, a.x));
+        // idle agents wait in the empty side margins and follow the visitor's scroll there
+        if (!a.job && phase !== "scan") {
+          var restY = a.tw ? a.tw.ty : a.y;
+          if (restY < sy || restY > sy + H - 21 || (!a.tw && now > a.restUntil)) park(a, W, sy, H);
+        }
+        a.x = Math.max(0, Math.min(W - 18, a.x)); a.y = Math.min(maxY, a.y);
         a.el.style.transform = "translate3d(" + a.x.toFixed(1) + "px," + a.y.toFixed(1) + "px,0)";
       }
       requestAnimationFrame(frame);
@@ -1252,29 +1270,27 @@
     function setTracing(on) { tracing = on; traceBtn.classList.toggle("on", on); traceBtn.setAttribute("aria-pressed", on); }
     function startScan() {
       phase = "scan"; t0 = performance.now();
-      layer.classList.remove("calm"); clearTimeout(calmT);
+      clearTimeout(scanT);
       dock.hidden = false; replayBtn.hidden = true; traceBtn.hidden = false; skipBtn.hidden = false;
       var cx = vw() / 2, cy = window.scrollY + window.innerHeight / 2;
-      agents.forEach(function (a) { a.tw = null; a.job = null; a.x = cx + rnd(-10, 10); a.y = cy + rnd(-10, 10); });
+      agents.forEach(function (a) { a.el.classList.remove("idle", "spare"); a.tw = null; a.job = null; a.x = cx + rnd(-10, 10); a.y = cy + rnd(-10, 10); });
       core.classList.add("show");
       targets.forEach(function (el) { if (el._vis && el._s === 0) addGhost(el); });
       updateDock();
-      setTimeout(function () {
+      scanT = setTimeout(function () {
         core.classList.remove("show");
         phase = "build";
         agents.forEach(function (a) { a.readyAt = performance.now() + rnd(0, 380); });
       }, 1150);
     }
     function complete(now) {
-      phase = "done"; setTracing(false);
+      phase = "done"; setTracing(false); clearTimeout(scanT);
       targets.forEach(dropGhost);
       var secs = ((now - t0) / 1000).toFixed(1);
       dockMsg.innerHTML = "Built by <b>" + NA + "</b> agents in <b>" + secs + "s</b>";
       dockBar.style.width = "100%";
       traceBtn.hidden = true; skipBtn.hidden = true; replayBtn.hidden = false;
-      formUntil = now + 2000;
-      agents.forEach(function (a) { a.tw = null; a.ang = Math.random() * Math.PI * 2; });
-      calmT = setTimeout(function () { layer.classList.add("calm"); }, 7000);
+      sendHome();
     }
     function skip() {
       if (phase !== "build" && phase !== "scan") return;
