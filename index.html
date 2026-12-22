@@ -565,7 +565,7 @@
       <article class="fcard fcard2" id="logproof" data-b="article.logproof">
         <div class="fhead" data-b="div.meta">
           <span class="ftag"><i class="dot live"></i>Finished &middot; Nov to Dec 2026</span>
-          <span class="fmeta">Own project &middot; code not public yet</span>
+          <span class="fmeta">Own project &middot; code on GitHub</span>
         </div>
         <h3 class="ft" data-b="h3.title">LogProof: Explaining Log Failures With Evidence</h3>
         <p class="fdesc" data-b="p.desc">LogProof reads system logs, flags the sessions that failed and has a language model explain why. Each sentence must cite the log lines behind it. A set of rules then reads those lines back from the database and hides any claim they don&rsquo;t support.</p>
@@ -588,6 +588,9 @@
           <li><b>Test on AWS:</b> I ran it on AWS for a short test (ECS Fargate, RDS, S3, Bedrock and CloudWatch). Checking a session took 54 ms (median) and the test cost under 10 cents. I deleted everything afterwards.</li>
         </ul>
         <p class="note" data-b="p.note">The ~75% is an estimate from 50 labelled claims. The checker still makes mistakes: of 25 claims it accepted, 18 were really supported. The 79% and 47% are the checker&rsquo;s own verdicts, not corrected with labels.</p>
+        <div class="fbtns" data-b="div.links">
+          <a class="btn solid" href="https://github.com/DarkMatter1217/logproof-" target="_blank" rel="noopener">Code on GitHub &#8599;</a>
+        </div>
       </article>
 
       <div class="fsub" id="more-work">
@@ -812,8 +815,8 @@
       metric: "11.2M log lines",
       short: "Flags failing sessions in system logs and explains each one in sentences that cite the exact log lines.",
       tags: ["PostgreSQL", "FastAPI", "MLflow", "Docker", "AWS"],
-      bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "On 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker (estimate from 50 labelled claims).", "Ran on AWS for a short test (ECS Fargate, RDS, S3, Bedrock, CloudWatch): 54 ms median to check a session.", "Starts with one Docker Compose command; GitHub Actions runs 105 tests on every push. The code is not public yet."],
-      links: [["Read more", "#logproof"]] },
+      bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "On 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker (estimate from 50 labelled claims).", "Ran on AWS for a short test (ECS Fargate, RDS, S3, Bedrock, CloudWatch): 54 ms median to check a session.", "Starts with one Docker Compose command; GitHub Actions runs 105 tests on every push."],
+      links: [["GitHub", "https://github.com/DarkMatter1217/logproof-"], ["Read more", "#logproof"]] },
     { id: "verify", title: "Verify Before You Link", label: "uOttawa course project · team of 2 · Fall 2026", cat: ["research", "llm"],
       metric: "F1 0.346 vs. GPT-4o 0.356",
       short: "Finds the code that implements each software requirement, using free models that run on a laptop.",
