@@ -120,7 +120,7 @@
   @media (max-width: 900px) { #rail { display: none; } }
 
   /* ---------- Nav ---------- */
-  .topnav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; max-width: calc(100% - 20px); }
+  .topnav { position: fixed; top: 14px; left: 0; right: 0; margin: 0 auto; width: fit-content; z-index: 50; max-width: calc(100% - 20px); white-space: nowrap; }
   .navpill {
     display: flex; align-items: center; gap: 2px; padding: 6px 7px 6px 6px; border-radius: 12px;
     border: 1px solid var(--border); background: rgba(12, 10, 20, 0.74);
@@ -139,6 +139,7 @@
   .cmdk:hover { color: var(--text); border-color: var(--accent); }
   @media (max-width: 900px) { .avail, .brand { display: none; } .logo { margin-right: 4px; } }
   @media (max-width: 560px) { .nl.hide-sm { display: none; } .navpill { font-size: 12px; } }
+  @media (max-width: 430px) { .cmdk { display: none; } }
   @media (max-width: 380px) { .cmdk { display: none; } .nl { padding: 5px 7px; } }
 
   /* ---------- Hero ---------- */
@@ -235,6 +236,34 @@
   .edu div { font-size: 13.5px; color: var(--muted); }
   .when { font: 700 10.5px "Space Mono", monospace; color: var(--accent-hi); letter-spacing: 0.04em; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 30px; } }
+
+  /* Progress */
+  .pcard { position: relative; border: 1px solid var(--border); background: #0a0811; padding: 20px 22px 14px; }
+  .pcard::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.8; }
+  .pcard .legend { flex-wrap: wrap; gap: 6px 20px; font: 11px "Space Mono", monospace; }
+  .pchart { position: relative; margin-top: 8px; }
+  .pchart svg { display: block; width: 100%; overflow: visible; }
+  .pchart text { font: 11px "Space Mono", monospace; fill: var(--faint); }
+  .pchart text.mile { font: 600 13px "Space Grotesk", sans-serif; fill: var(--text); paint-order: stroke; stroke: #0a0811; stroke-width: 4px; }
+  .pchart .pd { transition: opacity 0.15s; }
+  .pchart .pd.off { opacity: 0.16; }
+  .pchart .pd.on .mk { stroke: #fff; }
+  .ptip { position: absolute; left: 0; top: 0; pointer-events: none; max-width: 230px; background: #14101f; border: 1px solid var(--accent); padding: 8px 11px; font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity 0.12s; z-index: 2; }
+  .ptip b { display: block; font-weight: 600; }
+  .ptip i { font: 10.5px "Space Mono", monospace; color: var(--muted); }
+  .psteps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .psteps li { border: 1px solid var(--border); border-top: 1px solid rgba(168, 85, 247, 0.55); background: var(--surface); padding: 14px 15px 16px; font-size: 13.5px; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; }
+  .psteps li:hover, .psteps li.on { border-color: rgba(168, 85, 247, 0.7); }
+  .psteps h3 { font: 700 16px/1.3 "Space Grotesk", sans-serif; color: var(--text); margin: 6px 0; }
+  .psteps p { margin: 0 0 12px; }
+  .psteps .got { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--border); font: 11px/1.55 "Space Mono", monospace; color: var(--text); }
+  .pall { margin-top: 14px; }
+  .pall summary { display: inline-block; cursor: pointer; font: 700 11px "Space Mono", monospace; color: var(--accent-hi); }
+  .pall table { border-collapse: collapse; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+  .pall th { font: 700 10.5px "Space Mono", monospace; color: var(--faint); text-transform: uppercase; }
+  .pall th, .pall td { text-align: left; padding: 6px 26px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  @media (max-width: 1100px) { .psteps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) { .psteps { grid-template-columns: 1fr; } .pcard { padding: 16px 12px 10px; } .pall th, .pall td { padding-right: 12px; } }
 
   /* Flagship */
   .fcard { position: relative; border: 1px solid var(--border); background: linear-gradient(180deg, #120e1d, #0b0912 60%); padding: 28px; box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.05), 0 30px 80px -40px rgba(124, 58, 237, 0.35); }
@@ -398,8 +427,9 @@
     <a class="logo" href="#top" aria-label="Back to top">PS</a>
     <span class="brand">Prabhjot Singh.</span>
     <a class="nl" href="#about">About</a>
-    <a class="nl" href="#flagship">Flagship</a>
-    <a class="nl" href="#matrix">Matrix</a>
+    <a class="nl" href="#progress">Progress</a>
+    <a class="nl" href="#research">Research</a>
+    <a class="nl" href="#projects">Projects</a>
     <a class="nl hide-sm" href="#experience">Experience</a>
     <a class="nl" href="#contact">Contact</a>
     <span class="avail"><span><i class="dot live"></i>Open to co-op</span><a href="Prabhjot_Singh_Resume.pdf" target="_blank" rel="noopener">RESUME &rarr;</a></span>
@@ -425,7 +455,7 @@
         <p class="intro" data-b="p.intro">I build <b>LLM and RAG systems</b> that check their own answers, one claim at a time. I&rsquo;m doing a Master of Computer Science (Applied AI, co-op) at the <b>University of Ottawa</b> and have <b>published research</b> on reducing hallucinations in RAG.</p>
         <div class="cta" data-b="div.cta">
           <a class="btn link" href="Prabhjot_Singh_Resume.pdf" target="_blank" rel="noopener">Open resume &rarr;</a>
-          <a class="btn" href="#flagship">Explore research</a>
+          <a class="btn" href="#research">Explore research</a>
           <span class="sqs"><a class="btn sq" href="https://github.com/DarkMatter1217" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.3 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
           <a class="btn sq" href="https://www.linkedin.com/in/prabhjot-singh-56810a270/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-3V9h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7z"/></svg></a></span>
         </div>
@@ -449,7 +479,7 @@
       </div>
 
       <div class="hero-right">
-        <a class="hcard" href="#flagship" data-b="card.01">
+        <a class="hcard" href="#research" data-b="card.01">
           <div class="hc-top"><span>01.</span><em>Published</em></div>
           <h3>ARA &middot; Claim Verification</h3>
           <p>Splits LLM answers into claims and checks each one against independent web evidence.</p>
@@ -474,9 +504,9 @@
   <!-- ============ 01 ABOUT ============ -->
   <section id="about">
     <div class="wrap">
-      <p class="secindex" data-b="p.index">// 01.00 SEC._ABOUT INDEX <em>[01 / 05]</em></p>
-      <p class="eyebrow" data-b="p.eyebrow">Background profile</p>
-      <h2 data-b="h2.title">Background &amp; Philosophy</h2>
+      <p class="secindex" data-b="p.index">// 01.00 SEC._ABOUT INDEX <em>[01 / 06]</em></p>
+      <p class="eyebrow" data-b="p.eyebrow">Profile</p>
+      <h2 data-b="h2.title">Background &amp; Research Interests</h2>
       <div class="about">
         <div class="bio">
           <p data-b="p.bio">I&rsquo;m Prabhjot Singh, a Master of Computer Science co-op student in the <b>Applied AI concentration at the University of Ottawa</b>. Before that I did a <b>BTech in Software Engineering</b> at Delhi Technological University.</p>
@@ -506,15 +536,41 @@
     </div>
   </section>
 
-  <!-- ============ 02 FLAGSHIP ============ -->
-  <section id="flagship">
+  <!-- ============ 02 PROGRESS ============ -->
+  <section id="progress">
     <div class="wrap">
-      <p class="secindex" data-b="p.index">// 02.00 SEC._FLAGSHIP INDEX <em>[02 / 05]</em></p>
-      <p class="eyebrow" data-b="p.eyebrow">Research and projects</p>
-      <h2 data-b="h2.title">Flagship Work</h2>
-      <p class="lead" data-b="p.lead">My published research on checking RAG answers, the project I&rsquo;m building now, and three others.</p>
+      <p class="secindex" data-b="p.index">// 02.00 SEC._PROGRESS INDEX <em>[02 / 06]</em></p>
+      <p class="eyebrow" data-b="p.eyebrow">Degrees, jobs and projects</p>
+      <h2 data-b="h2.title">Learning Progress Since 2022</h2>
+      <p class="lead" data-b="p.lead">Everything I&rsquo;ve started, added up by month. It was slow for the first two years, then it picked up.</p>
+      <div class="pcard" data-b="chart.progress">
+        <div class="legend" aria-hidden="true">
+          <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#a855f7"/></svg>Project</span>
+          <span><svg width="12" height="12"><rect x="1.5" y="1.5" width="9" height="9" fill="#e76624"/></svg>Job</span>
+          <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="#1fa5c4" transform="rotate(45 6 6)"/></svg>Study or volunteering</span>
+        </div>
+        <div class="pchart" id="pchart"><div class="ptip" id="ptip" role="status"></div></div>
+      </div>
+      <ol class="psteps" id="psteps">
+        <li data-from="2022-06" data-to="2024-05" data-b="card.step-01"><span class="when">JUN 2022 &ndash; MAY 2024</span><h3>Learning the basics</h3><p>I started a BTech in Software Engineering in Delhi, and mentored high school students in early 2023.</p><p class="got">Programming, algorithms, software engineering</p></li>
+        <li data-from="2024-06" data-to="2025-05" data-b="card.step-02"><span class="when">JUN 2024 &ndash; MAY 2025</span><h3>My first models</h3><p>House prices, fake news, tweets and repeated Quora questions. My tweet model got 77.3% right on 320,000 tweets.</p><p class="got">pandas, scikit-learn, NLTK, Streamlit</p></li>
+        <li data-from="2025-06" data-to="2025-10" data-b="card.step-03"><span class="when">JUN &ndash; OCT 2025</span><h3>LLM apps and internships</h3><p>Two internships, two hackathons and an AI tutor, all in one summer.</p><p class="got">LangChain, FAISS, FastAPI, Docker, LoRA</p></li>
+        <li data-from="2025-11" data-to="2026-04" data-b="card.step-04"><span class="when">NOV 2025 &ndash; APR 2026</span><h3>Is the answer true?</h3><p>I built a legal assistant at Infosys, then ARA, which checks AI answers claim by claim. ARA became my 2026 paper.</p><p class="got">RAG, LangGraph, testing on hand-labeled data</p></li>
+        <li data-from="2026-05" data-to="2026-12" data-b="card.step-05"><span class="when">MAY 2026 &ndash; NOW</span><h3>Master&rsquo;s, bigger systems</h3><p>I moved to Ottawa, started checking AI agents&rsquo; work, and built LogProof on 11.2 million log lines.</p><p class="got">PostgreSQL, MLflow, GitHub Actions, AWS</p></li>
+      </ol>
+      <details class="pall" data-b="table.all"><summary>See the full list</summary><table><thead><tr><th>Started</th><th>What</th><th>Type</th></tr></thead><tbody id="plist"></tbody></table></details>
+    </div>
+  </section>
 
-      <article class="fcard" data-b="article.flagship">
+  <!-- ============ 03 RESEARCH ============ -->
+  <section id="research">
+    <div class="wrap">
+      <p class="secindex" data-b="p.index">// 03.00 SEC._RESEARCH INDEX <em>[03 / 06]</em></p>
+      <p class="eyebrow" data-b="p.eyebrow">Publication and projects</p>
+      <h2 data-b="h2.title">Research &amp; Selected Work</h2>
+      <p class="lead" data-b="p.lead">My published research on checking RAG answers, a project that explains log failures, and three others.</p>
+
+      <article class="fcard" data-b="article.research">
         <div class="fhead" data-b="div.meta">
           <span class="ftag"><i class="dot live"></i>Published &middot; 2026</span>
           <span class="fmeta">Amity Journal of Computational Sciences &middot; Vol. 10, Issue 1</span>
@@ -631,23 +687,23 @@
     </div>
   </section>
 
-  <!-- ============ 03 MATRIX ============ -->
-  <section id="matrix">
+  <!-- ============ 04 PROJECTS ============ -->
+  <section id="projects">
     <div class="wrap">
-      <p class="secindex" data-b="p.index">// 03.00 SEC._MATRIX INDEX <em>[03 / 05]</em></p>
-      <p class="eyebrow" data-b="p.eyebrow">Engineering index</p>
-      <h2 data-b="h2.title">The Systems Matrix</h2>
-      <p class="lead" data-b="p.lead">Every project in one place: LLM and RAG systems, research code, hackathon builds and classic ML. Click a card for details.</p>
+      <p class="secindex" data-b="p.index">// 04.00 SEC._PROJECTS INDEX <em>[04 / 06]</em></p>
+      <p class="eyebrow" data-b="p.eyebrow">Project index</p>
+      <h2 data-b="h2.title">Projects &amp; Coursework</h2>
+      <p class="lead" data-b="p.lead">Every project in one place: LLM and RAG systems, research code, hackathon builds, classic ML and a web app. Click a card for details.</p>
       <div class="mfilters" id="mfilters" data-b="nav.filters"></div>
       <div class="mgrid" id="mgrid"></div>
     </div>
   </section>
 
-  <!-- ============ 04 EXPERIENCE ============ -->
+  <!-- ============ 05 EXPERIENCE ============ -->
   <section id="experience">
     <div class="wrap">
-      <p class="secindex" data-b="p.index">// 04.00 SEC._EXPERIENCE INDEX <em>[04 / 05]</em></p>
-      <p class="eyebrow" data-b="p.eyebrow">Field log</p>
+      <p class="secindex" data-b="p.index">// 05.00 SEC._EXPERIENCE INDEX <em>[05 / 06]</em></p>
+      <p class="eyebrow" data-b="p.eyebrow">Work and skills</p>
       <h2 data-b="h2.title">Experience &amp; Skills</h2>
       <div class="exp">
         <div class="tl">
@@ -656,7 +712,7 @@
             <h3>Coding Expert (Freelance), DataAnnotation.tech</h3>
             <div class="where">Remote</div>
             <ul>
-              <li>Check each step AI coding agents take, and their final results, for correctness.</li>
+              <li>Evaluate agentic AI workflows: check each step the agents take, and their final results, for correctness.</li>
               <li>Write test cases and scoring guides for coding tasks, and rank AI models&rsquo; answers in English and Hindi.</li>
             </ul>
           </div>
@@ -739,12 +795,12 @@
     </div>
   </section>
 
-  <!-- ============ 05 CONTACT ============ -->
+  <!-- ============ 06 CONTACT ============ -->
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="secindex" data-b="p.index">// 05.00 SEC._CONTACT INDEX <em>[05 / 05]</em></p>
+      <p class="secindex" data-b="p.index">// 06.00 SEC._CONTACT INDEX <em>[06 / 06]</em></p>
       <div class="cpanel" data-b="div.contact">
-        <p class="eyebrow" data-b="p.eyebrow">Direct connect</p>
+        <p class="eyebrow" data-b="p.eyebrow">Contact</p>
         <h2 data-b="h2.title">Let&rsquo;s Build Something Trustworthy.</h2>
         <p data-b="p.lead">I&rsquo;m based in Ottawa and looking for a co-op in AI, data or software that starts in May 2027. Email is the best way to reach me.</p>
         <div class="cmail" data-b="div.email">
@@ -823,6 +879,18 @@
       tags: ["Ollama", "Qwen", "Llama", "Python"],
       bullets: ["Repeated LiSSA (ICSE 2025) with Qwen2.5-Coder-14B and Llama-3.1-8B in place of GPT-4o, on three benchmark projects.", "Wrote a Python test harness to compare prompt changes on 205 test requirements.", "Labelled examples raised Qwen's F1 from 0.249 to 0.322 (Wilcoxon test, corrected p = 0.0002).", "Checking the model's reasons claim by claim lowered F1, so it did not help here."],
       links: [["GitHub", "https://github.com/DarkMatter1217/verify-before-you-link"]] },
+    { id: "dexor", title: "DeXOR: Checking a Published Paper", label: "uOttawa course project · team of 2 · Fall 2026", cat: ["research"],
+      metric: "123 of 123 sizes matched",
+      short: "Re-ran the tests from a 2026 paper on compressing decimal numbers, to see if its results hold up.",
+      tags: ["Java", "Python", "Docker"],
+      bullets: ["All 123 file size results came out the same as in the paper, to two decimals.", "None of its 5 speed claims held. Its test code also counts the time spent reading and writing files.", "Some numbers came back very slightly different after unpacking. A small decoder change fixed that on all 22 datasets, with the same file sizes.", "Course project for Data Management (CSI5137) with Rahul Dagar. The paper itself is by Lv et al. (PVLDB 2026)."],
+      links: [["GitHub", "https://github.com/rahulxdagar/DeXOR-Exp-Reproduction"]] },
+    { id: "shelter", title: "ShelterMesh", label: "Team project · Fall 2026", cat: ["app"],
+      metric: "Holds a bed for 20 minutes",
+      short: "Finds the nearest free shelter bed in Ottawa and holds it while the person gets there.",
+      tags: ["Next.js", "Supabase", "Vercel"],
+      bullets: ["I built the first version and put the app online on Vercel.", "Outreach workers, shelters, ambulance crews and city staff each get their own screen.", "If two workers want the last bed, only one gets it, and the other is shown the next nearest shelter.", "Built with AI coding agents. The shelters are real, the bed counts are demo data."],
+      links: [["Open the app", "https://shelter-mesh-nqqp.vercel.app/login"], ["GitHub", "https://github.com/rahulxdagar/shelter-mesh"]] },
     { id: "meow", title: "MeowTutor AI", label: "Team project · I built the backend", cat: ["llm"],
       metric: "Piloted with 100 students",
       short: "An AI tutor that reads your notes and quizzes you on them.",
@@ -866,8 +934,8 @@
       bullets: ["Cleaned 35 columns with missing values and one-hot encoded categories (4,633 features).", "Compared Linear Regression, Decision Tree, Random Forest and SVR with 3-fold cross-validation.", "Random Forest did best with R² 0.837."],
       links: [["GitHub", "https://github.com/DarkMatter1217/House-price-prediction"]] }
   ];
-  var cats = [["all", "All systems"], ["llm", "LLM & RAG"], ["research", "Research"], ["hack", "Hackathon"], ["ml", "Classic ML"]];
-  var catName = { llm: "LLM & RAG", research: "Research", hack: "Hackathon", ml: "Classic ML" };
+  var cats = [["all", "All projects"], ["llm", "LLM & RAG"], ["research", "Research"], ["hack", "Hackathon"], ["ml", "Classic ML"], ["app", "Web app"]];
+  var catName = { llm: "LLM & RAG", research: "Research", hack: "Hackathon", ml: "Classic ML", app: "Web app" };
 
   var stages = [
     { n: "Input", d: "A document comes in through the Chainlit chat UI, as a PDF or a plain text file.", c: ["app.py", "Chainlit"] },
@@ -879,10 +947,10 @@
   ];
 
   var skills = [
-    ["Languages", [["Python", ["ara", "logproof", "verify", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
+    ["Languages", [["Python", ["ara", "logproof", "verify", "dexor", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
     ["LLMs and retrieval", [["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
     ["Machine learning and data", [["scikit-learn", ["logproof", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"]]],
-    ["Apps and tools", [["Docker", ["logproof", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["AWS", ["logproof"]], ["pytest", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
+    ["Apps and tools", [["Docker", ["logproof", "dexor", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["AWS", ["logproof"]], ["pytest", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
   ];
   var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -938,8 +1006,8 @@
   projects.forEach(function (p, i) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "mcard"; b.setAttribute("data-id", p.id);
-    b.setAttribute("data-b", "card.sys-" + (i < 9 ? "0" : "") + (i + 1));
-    b.innerHTML = '<div class="mtop"><span class="mtag">' + esc(catName[p.cat[0]]) + '</span><span class="mid">SYS-' + (i < 9 ? "0" : "") + (i + 1) + "</span></div>" +
+    b.setAttribute("data-b", "card.project-" + (i < 9 ? "0" : "") + (i + 1));
+    b.innerHTML = '<div class="mtop"><span class="mtag">' + esc(catName[p.cat[0]]) + '</span><span class="mid">NO. ' + (i < 9 ? "0" : "") + (i + 1) + "</span></div>" +
       "<h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + '</p><span class="mmetric">' + esc(p.metric) + "</span>" +
       '<div class="chips">' + p.tags.map(function (t) { return '<span class="chipm">' + esc(t) + "</span>"; }).join("") + "</div>" +
       '<span class="more">VIEW DETAILS &rarr;</span>';
@@ -976,7 +1044,7 @@
         b.addEventListener("focus", function () { showSkill(b, s); });
         b.addEventListener("click", function () {
           showSkill(b, s); highlightProjects(s[1]);
-          $("#matrix").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          $("#projects").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
         });
       } else { b.title = "Used in internships or coursework"; }
       d.appendChild(b);
@@ -985,7 +1053,7 @@
   });
   function showSkill(b, s) {
     $$(".sk").forEach(function (x) { x.classList.toggle("on", x === b); });
-    used.innerHTML = "<b style='color:var(--text)'>" + esc(s[0]) + "</b> is used in: " + s[1].map(function (id) { return '<a href="#matrix" data-open="' + id + '">' + esc(byId[id].title) + "</a>"; }).join(", ") + ". Click the skill to highlight them.";
+    used.innerHTML = "<b style='color:var(--text)'>" + esc(s[0]) + "</b> is used in: " + s[1].map(function (id) { return '<a href="#projects" data-open="' + id + '">' + esc(byId[id].title) + "</a>"; }).join(", ") + ". Click the skill to highlight them.";
   }
   used.addEventListener("click", function (e) {
     var a = e.target.closest("[data-open]"); if (!a) return;
@@ -1003,6 +1071,101 @@
   }
   function clearSkill() { $$(".mcard", mgrid).forEach(function (c) { c.classList.remove("dim", "glow"); }); activeSkill = null; }
   mgrid.addEventListener("mouseleave", function () { if (activeSkill) setTimeout(clearSkill, 2500); });
+
+  /* =========================================================
+     Progress graph: everything started, added up by month
+     ========================================================= */
+  (function () {
+    // [month started, name, type, label on the graph (optional)]
+    var E = [
+      ["2022-06", "BTech, Software Engineering, Delhi Technological University", "study", "Started my BTech"],
+      ["2023-01", "Volunteer mentor, Desh Ke Mentor", "study"],
+      ["2024-06", "House price prediction", "project", "First ML project"],
+      ["2024-08", "Fake news detection", "project"],
+      ["2024-12", "Image recognition with ResNet50", "project"],
+      ["2025-01", "Twitter sentiment analysis", "project"],
+      ["2025-01", "Cold email generator", "project"],
+      ["2025-03", "Quora duplicate questions", "project"],
+      ["2025-06", "Data Science Intern, AltQube", "job", "First internship"],
+      ["2025-06", "Translator app", "project"],
+      ["2025-06", "Document summary and Q&A app", "project"],
+      ["2025-07", "AI and Prompt Engineering Intern, VaultOfCodes", "job"],
+      ["2025-07", "MeowTutor AI (team)", "project"],
+      ["2025-07", "Retail demand forecasting, Sparkathon (team)", "project"],
+      ["2025-07", "PDF outline extractor, Adobe hackathon", "project"],
+      ["2025-07", "Persona-based document analyzer, Adobe hackathon", "project"],
+      ["2025-11", "AI Intern, Infosys", "job"],
+      ["2025-12", "ARA, claim checking for RAG (published 2026)", "project", "ARA, my paper"],
+      ["2026-05", "AI Trainer, Scale AI", "job"],
+      ["2026-06", "Coding Expert, DataAnnotation.tech", "job"],
+      ["2026-09", "Master of Computer Science, University of Ottawa", "study", "Master's at uOttawa"],
+      ["2026-09", "ShelterMesh (team)", "project"],
+      ["2026-11", "Verify Before You Link (team of 2)", "project"],
+      ["2026-11", "LogProof", "project", "LogProof"],
+      ["2026-12", "DeXOR paper check (team of 2)", "project"]
+    ];
+    var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), TYPE = { project: "Project", job: "Job", study: "Study or volunteering" };
+    var FILL = { project: "#a855f7", job: "#e76624", study: "#1fa5c4" }, BG = "#0a0811";
+    var box = $("#pchart"), tip = $("#ptip"), svg = null, pts = [], cur = null, lastW = 0;
+    function mi(s) { return (+s.slice(0, 4) - 2022) * 12 + (+s.slice(5)) - 1; }
+    function nice(s) { return MON[+s.slice(5) - 1] + " " + s.slice(0, 4); }
+    E.forEach(function (e) { var r = $("#plist").insertRow(); [nice(e[0]), e[1], TYPE[e[2]]].forEach(function (t) { r.insertCell().textContent = t; }); });
+    function el(n, a, p) { var x = document.createElementNS("http://www.w3.org/2000/svg", n); for (var k in a) x.setAttribute(k, a[k]); (p || svg).appendChild(x); return x; }
+    function text(x, y, t, anchor, cls) { el("text", { x: x, y: y, "text-anchor": anchor || "start", "class": cls || "" }).textContent = t; }
+    function hide() { if (cur) cur.g.classList.remove("on"); cur = null; tip.style.opacity = 0; }
+    function show(p) {
+      if (cur === p) return;
+      hide(); cur = p; p.g.classList.add("on");
+      tip.innerHTML = "<b>" + esc(p.e[1]) + "</b><i>" + nice(p.e[0]) + " / no. " + p.n + "</i>";
+      tip.style.left = Math.max(0, Math.min(box.clientWidth - tip.offsetWidth, p.x - tip.offsetWidth / 2)) + "px";
+      tip.style.top = (p.y - tip.offsetHeight - 14) + "px"; tip.style.opacity = 1;
+    }
+    function near(ev) {
+      var own = ev.target.getAttribute && ev.target.getAttribute("data-i");
+      if (own) { if (own === "next") hide(); else show(pts[+own]); return; } // a label always shows its own dot
+      var r = svg.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, best = null, bd = 26;
+      pts.forEach(function (p) { var d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = p; } });
+      if (best) show(best); else hide();
+    }
+    function draw() {
+      var W = box.clientWidth; if (!W || W === lastW) return; lastW = W;
+      hide(); if (svg) svg.remove();
+      var small = W < 700, H = small ? 320 : 390, L = 26, R = small ? 10 : 22, T = 22, B = 30, x0 = mi("2022-06"), x1 = mi("2027-05"), N = E.length;
+      function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
+      function Y(v) { return H - B - v / 28 * (H - T - B); }
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H); svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Line going up from 1 in June 2022 to " + N + " in December 2026. The full list is below the graph.");
+      var g = el("linearGradient", { id: "pfill", x1: 0, y1: 0, x2: 0, y2: 1 }, el("defs", {}));
+      el("stop", { offset: 0, "stop-color": "#a855f7", "stop-opacity": 0.28 }, g); el("stop", { offset: 1, "stop-color": "#a855f7", "stop-opacity": 0 }, g);
+      [10, 20].forEach(function (v) { el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: "#231e33" }); text(0, Y(v) + 4, v); });
+      el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "#322a48" });
+      ["2023", "2024", "2025", "2026", "2027"].forEach(function (y) { var x = X(mi(y + "-01")); el("line", { x1: x, x2: x, y1: Y(0), y2: Y(0) + 5, stroke: "#322a48" }); text(x, H - 8, y, "middle"); });
+      var d = "M" + X(x0) + " " + Y(0), end = X(mi("2026-12"));
+      E.forEach(function (e, i) { d += " H" + X(mi(e[0])) + " V" + Y(i + 1); });
+      el("path", { d: d + " V" + Y(0) + " Z", fill: "url(#pfill)" });
+      el("path", { d: d, fill: "none", stroke: "#c58cff", "stroke-width": 2, "stroke-linejoin": "round", style: "filter:drop-shadow(0 0 5px rgba(168,85,247,.6))" });
+      el("line", { x1: end, x2: X(x1), y1: Y(N), y2: Y(N), stroke: "#c58cff", "stroke-width": 2, "stroke-dasharray": "3 5" });
+      el("circle", { cx: X(x1), cy: Y(N), r: 5, fill: BG, stroke: "#c58cff", "stroke-width": 2 });
+      text(X(x1) + (small ? 6 : 10), Y(N) - 13, "Co-op, May 2027", "end", "mile"); svg.lastChild.setAttribute("data-i", "next");
+      pts = E.map(function (e, i) {
+        var x = X(mi(e[0])), y = Y(i + 1), a = { fill: FILL[e[2]], stroke: BG, "stroke-width": 2, "class": "mk" }, p = el("g", { "class": "pd" });
+        if (e[2] === "project") { a.cx = x; a.cy = y; a.r = 5; el("circle", a, p); }
+        else { var s = e[2] === "job" ? 10 : 9.4; a.x = x - s / 2; a.y = y - s / 2; a.width = a.height = s; if (e[2] === "study") a.transform = "rotate(45 " + x + " " + y + ")"; el("rect", a, p); }
+        if (e[3] && (!small || /BTech|internship/.test(e[3]))) { if (i === 0) text(x - 4, y - 22, e[3], "start", "mile"); else { el("line", { x1: x - 7, y1: y - 7, x2: x - 18, y2: y - 18, stroke: "#a59dbb", "stroke-width": 1.2 }); text(x - 21, y - 20, e[3], "end", "mile"); } svg.lastChild.setAttribute("data-i", i); }
+        return { x: x, y: y, e: e, n: i + 1, g: p };
+      });
+      svg.addEventListener("pointermove", near); svg.addEventListener("pointerdown", near);
+      svg.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse") hide(); });
+      box.appendChild(svg);
+    }
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(box); else window.addEventListener("resize", draw);
+    $$("#psteps li").forEach(function (li) {
+      function mark(on) { li.classList.toggle("on", on); pts.forEach(function (p) { var m = p.e[0]; p.g.classList.toggle("off", on && (m < li.getAttribute("data-from") || m > li.getAttribute("data-to"))); }); }
+      li.addEventListener("pointerenter", function () { mark(true); }); li.addEventListener("pointerleave", function () { mark(false); });
+    });
+  })();
 
   /* =========================================================
      Toast + copy
@@ -1104,7 +1267,7 @@
       var col = COLORS[i % COLORS.length];
       d.innerHTML = '<svg width="16" height="21" viewBox="0 0 16 21"><path d="M1.2 1.2v16.4l4.4-4.1 3 6.6 2.8-1.2-3-6.5h6.1z" fill="' + col + '" stroke="#0b0712" stroke-width="1.2" stroke-linejoin="round"/></svg>';
       layer.appendChild(d);
-      agents.push({ el: d, id: i + 1, x: cx0, y: cy0, tw: null, job: null, readyAt: 0, restUntil: 0, ang: (i / NA) * Math.PI * 2, rad: rnd(70, 120) });
+      agents.push({ el: d, id: i + 1, x: cx0, y: cy0, tw: null, job: null, readyAt: 0, parked: false, ang: (i / NA) * Math.PI * 2, rad: rnd(70, 120) });
     }
     $("#dockAvs").innerHTML = COLORS.slice(0, 5).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("");
 
@@ -1118,6 +1281,7 @@
         var el = en.target; el._vis = en.isIntersecting;
         if (el._vis && el._s === 0 && (phase === "scan" || phase === "build")) addGhost(el);
       });
+      wake();
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
 
     function addGhost(el) {
@@ -1168,7 +1332,7 @@
     function finish(a, now) {
       var j = a.job;
       var box = j.box; box.classList.add("out"); setTimeout(function () { box.remove(); }, 400);
-      a.job = null; a.restUntil = 0; a.readyAt = now + rnd(60, 260);
+      a.job = null; a.parked = false; a.readyAt = now + rnd(60, 260);
     }
     function cancelJobs() {
       agents.forEach(function (a) {
@@ -1230,11 +1394,17 @@
       var x = rnd(lo, hi), y = sy + H * (0.1 + 0.8 * ((slot % n) + rnd(0.15, 0.85)) / n);
       if (k % 2) x = W - 16 - x;
       if (a.y < sy - 21 || a.y > sy + H) { a.x = x; a.y = a.y < sy ? sy - 21 : sy + H; }
-      var far = Math.hypot(x - a.x, y - a.y) > 200;
-      moveTo(a, x, y, far ? rnd(700, 1100) : rnd(1800, 3000), 0, function () { a.restUntil = performance.now() + rnd(1500, 5000); });
+      a.parked = true;
+      moveTo(a, x, y, rnd(500, 850), 0);
     }
-    function sendHome() { agents.forEach(function (a) { if (!a.job) { a.tw = null; a.restUntil = 0; } }); }
+    function sendHome() { agents.forEach(function (a) { if (!a.job) { a.tw = null; a.parked = false; } }); wake(); }
     window.addEventListener("resize", sendHome);
+
+    // The loop runs only while something is being built or the visitor scrolls. Then the pointers stay still.
+    var running = false, activeAt = 0;
+    function wake() { activeAt = performance.now(); if (!running && phase !== "idle") { running = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", wake, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(wake).observe(document.body);
 
     function frame(now) {
       if (now - lastTick > 110) { lastTick = now; tick(now); }
@@ -1259,18 +1429,20 @@
           a.ang += 0.03;
           a.x += (W / 2 + Math.cos(a.ang) * a.rad - a.x) * 0.09; a.y += (sy + H * 0.5 + Math.sin(a.ang) * a.rad * 0.85 - a.y) * 0.09;
         }
-        // idle agents wait in the empty side margins and follow the visitor's scroll there
+        // free agents go to the empty side margins once, and move again only if a scroll leaves them behind
         if (!a.job && phase !== "scan") {
           var restY = a.tw ? a.tw.ty : a.y;
-          if (restY < sy || restY > sy + H - 21 || (!a.tw && now > a.restUntil)) park(a, W, sy, H);
+          if (!a.parked || restY < sy || restY > sy + H - 21) park(a, W, sy, H);
         }
+        if (a.job || a.tw) activeAt = now;
         a.x = Math.max(0, Math.min(W - 18, a.x)); a.y = Math.min(maxY, a.y);
         a.el.style.transform = "translate3d(" + a.x.toFixed(1) + "px," + a.y.toFixed(1) + "px,0)";
       }
-      requestAnimationFrame(frame);
+      if (phase === "scan" || (tracing && phase === "build") || now - activeAt < 500) requestAnimationFrame(frame);
+      else running = false;
     }
 
-    function setTracing(on) { tracing = on; traceBtn.classList.toggle("on", on); traceBtn.setAttribute("aria-pressed", on); }
+    function setTracing(on) { tracing = on; wake(); traceBtn.classList.toggle("on", on); traceBtn.setAttribute("aria-pressed", on); }
     function startScan() {
       phase = "scan"; t0 = performance.now();
       clearTimeout(scanT);
@@ -1283,8 +1455,10 @@
       scanT = setTimeout(function () {
         core.classList.remove("show");
         phase = "build";
-        agents.forEach(function (a) { a.readyAt = performance.now() + rnd(0, 380); });
+        agents.forEach(function (a) { a.readyAt = performance.now() + rnd(0, 380); a.parked = false; });
+        wake();
       }, 1150);
+      wake();
     }
     function complete(now) {
       phase = "done"; setTracing(false); clearTimeout(scanT);
@@ -1337,7 +1511,7 @@
     counters.forEach(function (c) { setCount(c, 0); });
     targets.forEach(function (el) { el._s = 0; el._vis = false; io.observe(el); });
     var fontsReady = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 700); })]) : Promise.resolve();
-    fontsReady.then(function () { fitMega(); startScan(); requestAnimationFrame(frame); });
+    fontsReady.then(function () { fitMega(); startScan(); });
 
     return {
       // Blocks that appear or disappear through filters are finished at once.
@@ -1354,10 +1528,11 @@
   function go(h) { $(h).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
   var actions = [
     ["About", "Section", function () { go("#about"); }],
-    ["Flagship: ARA", "Section", function () { go("#flagship"); }],
-    ["Play the ARA pipeline", "Action", function () { go("#flagship"); setTimeout(function () { $("#playBtn").click(); }, 500); }],
+    ["Progress", "Section", function () { go("#progress"); }],
+    ["Research: ARA", "Section", function () { go("#research"); }],
+    ["Play the ARA pipeline", "Action", function () { go("#research"); setTimeout(function () { $("#playBtn").click(); }, 500); }],
     ["LogProof", "Section", function () { go("#logproof"); }],
-    ["Systems Matrix", "Section", function () { go("#matrix"); }],
+    ["Projects", "Section", function () { go("#projects"); }],
     ["Experience & Skills", "Section", function () { go("#experience"); }],
     ["Contact", "Section", function () { go("#contact"); }],
     ["Open resume (PDF)", "Link", function () { window.open("Prabhjot_Singh_Resume.pdf", "_blank"); }],
@@ -1368,7 +1543,7 @@
     ["Copy email", "Action", function () { copy("prabhjot96439@gmail.com"); }]
   ];
   if (swarmApi) actions.push(["Replay the agent build", "Action", function () { swarmApi.replay(); }]);
-  projects.forEach(function (p) { actions.push([p.title, "Project", function () { go("#matrix"); setTimeout(function () { openProject(p.id); }, 400); }]); });
+  projects.forEach(function (p) { actions.push([p.title, "Project", function () { go("#projects"); setTimeout(function () { openProject(p.id); }, 400); }]); });
   var filtered = actions;
   function renderCmd() {
     var q = cmdInput.value.toLowerCase();
