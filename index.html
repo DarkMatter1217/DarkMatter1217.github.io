@@ -889,7 +889,7 @@
       metric: "Holds a bed for 20 minutes",
       short: "Finds the nearest free shelter bed in Ottawa and holds it while the person gets there.",
       tags: ["Next.js", "Supabase", "Vercel"],
-      bullets: ["I built the first version and put the app online on Vercel.", "Outreach workers, shelters, ambulance crews and city staff each get their own screen.", "If two workers want the last bed, only one gets it, and the other is shown the next nearest shelter.", "Built with AI coding agents. The shelters are real, the bed counts are demo data."],
+      bullets: ["I built the first version in TypeScript with React, Express and MongoDB, and put the app online on Vercel.", "Outreach workers, shelters, ambulance crews and city staff each get their own screen.", "If two workers want the last bed, only one gets it, and the other is shown the next nearest shelter.", "Built with AI coding agents. The shelters are real, the bed counts are demo data."],
       links: [["Open the app", "https://shelter-mesh-nqqp.vercel.app/login"], ["GitHub", "https://github.com/rahulxdagar/shelter-mesh"]] },
     { id: "meow", title: "MeowTutor AI", label: "Team project · I built the backend", cat: ["llm"],
       metric: "Piloted with 100 students",
@@ -947,10 +947,11 @@
   ];
 
   var skills = [
-    ["Languages", [["Python", ["ara", "logproof", "verify", "dexor", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
-    ["LLMs and retrieval", [["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
-    ["Machine learning and data", [["scikit-learn", ["logproof", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"]]],
-    ["Apps and tools", [["Docker", ["logproof", "dexor", "a1a", "a1b"]], ["FastAPI", ["logproof"]], ["PostgreSQL", ["logproof"]], ["GitHub Actions", ["logproof"]], ["AWS", ["logproof"]], ["pytest", ["logproof"]], ["Streamlit", ["quora"]], ["Chainlit", ["ara"]], ["Flask"], ["SQLAlchemy"], ["MySQL"], ["Git"]]]
+    ["Languages", [["Python", ["ara", "logproof", "verify", "dexor", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof"]], ["TypeScript", ["shelter"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
+    ["LLMs and retrieval", [["RAG", ["ara", "meow"]], ["AI agents", ["ara"]], ["Prompt engineering", ["verify"]], ["LLM evaluation", ["ara", "logproof", "verify"]], ["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["LangSmith", null, true], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
+    ["Machine learning and data", [["scikit-learn", ["logproof", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["ETL pipelines", ["logproof"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["PySpark", null, true], ["Tableau", null, true], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"], ["seaborn", null, true], ["Microsoft Excel", null, true]]],
+    ["Web and databases", [["FastAPI", ["logproof"]], ["REST APIs", ["logproof"]], ["React", ["shelter"]], ["Express", ["shelter"]], ["Streamlit", ["quora", "meow"]], ["Chainlit", ["ara"]], ["Flask"], ["PostgreSQL", ["logproof"]], ["MongoDB", ["shelter"]], ["MySQL"], ["SQLite", null, true], ["SQLAlchemy"]]],
+    ["Cloud and delivery", [["AWS", ["logproof"]], ["Docker", ["logproof", "dexor", "a1a", "a1b"]], ["Docker Compose", ["logproof", "shelter"]], ["CI/CD", null, true], ["GitHub Actions", ["logproof"]], ["Vercel", ["shelter"]], ["pytest", ["logproof"]], ["Git"], ["Jupyter", null, true]]]
   ];
   var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -1046,7 +1047,7 @@
           showSkill(b, s); highlightProjects(s[1]);
           $("#projects").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
         });
-      } else { b.title = "Used in internships or coursework"; }
+      } else if (!s[2]) { b.title = "Used in internships or coursework"; }
       d.appendChild(b);
     });
     sgWrap.appendChild(d);
