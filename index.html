@@ -510,7 +510,7 @@
       <div class="about">
         <div class="bio">
           <p data-b="p.bio">I&rsquo;m Prabhjot Singh, a Master of Computer Science co-op student in the <b>Applied AI concentration at the University of Ottawa</b>. Before that I did a <b>BTech in Software Engineering</b> at Delhi Technological University.</p>
-          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. In December 2026 I finished <b>LogProof</b>, which does the same for system logs: every explanation has to point to the log lines behind it. <b>Role Finder</b>, built the same month, ranks co-op postings against a resume and shows the sentence in the posting behind every point.</p>
+          <p data-b="p.bio">Most of my work is on <b>LLM and RAG systems</b>, and on one question in particular: is the answer actually true? My system ARA checks RAG answers claim by claim against independent web evidence, and my <b>paper on it was published in 2026</b>. In December 2026 I finished <b>LogProof</b>, which does the same for system logs: every explanation has to point to the log lines behind it. <b>CoopSift</b>, built the same month, ranks co-op postings against a resume and shows the sentence in the posting behind every point.</p>
           <p data-b="p.bio">I&rsquo;ve interned on legal-AI retrieval, semantic search APIs and customer segmentation. I also work freelance, checking code and answers written by AI models.</p>
           <blockquote data-b="quote">&ldquo;An AI answer should come with its evidence. If the evidence isn&rsquo;t there, the system should say so instead of guessing.&rdquo;</blockquote>
         </div>
@@ -556,7 +556,7 @@
         <li data-from="2024-06" data-to="2025-05" data-b="card.step-02"><span class="when">JUN 2024 &ndash; MAY 2025</span><h3>My first models</h3><p>House prices, fake news, tweets and repeated Quora questions. My tweet model got 77.3% right on 320,000 tweets.</p><p class="got">pandas, scikit-learn, NLTK, Streamlit</p></li>
         <li data-from="2025-06" data-to="2025-10" data-b="card.step-03"><span class="when">JUN &ndash; OCT 2025</span><h3>LLM apps and internships</h3><p>Two internships, two hackathons and an AI tutor, all in one summer.</p><p class="got">LangChain, FAISS, FastAPI, Docker, LoRA</p></li>
         <li data-from="2025-11" data-to="2026-04" data-b="card.step-04"><span class="when">NOV 2025 &ndash; APR 2026</span><h3>Is the answer true?</h3><p>I built a legal assistant at Infosys, then ARA, which checks AI answers claim by claim. ARA became my 2026 paper.</p><p class="got">RAG, LangGraph, testing on hand-labeled data</p></li>
-        <li data-from="2026-05" data-to="2026-12" data-b="card.step-05"><span class="when">MAY 2026 &ndash; NOW</span><h3>Master&rsquo;s, bigger systems</h3><p>I moved to Ottawa, started checking AI agents&rsquo; work, and built LogProof on 11.2 million log lines, then Role Finder.</p><p class="got">PostgreSQL, MLflow, GitHub Actions, AWS, Azure, MCP</p></li>
+        <li data-from="2026-05" data-to="2026-12" data-b="card.step-05"><span class="when">MAY 2026 &ndash; NOW</span><h3>Master&rsquo;s, bigger systems</h3><p>I moved to Ottawa, started checking AI agents&rsquo; work, and built LogProof on 11.2 million log lines, then CoopSift.</p><p class="got">PostgreSQL, MLflow, GitHub Actions, AWS, Azure, MCP</p></li>
       </ol>
       <details class="pall" data-b="table.all"><summary>See the full list</summary><table><thead><tr><th>Started</th><th>What</th><th>Type</th></tr></thead><tbody id="plist"></tbody></table></details>
     </div>
@@ -874,7 +874,7 @@
       tags: ["PostgreSQL", "FastAPI", "MLflow", "Docker", "AWS"],
       bullets: ["Loaded 11,175,629 HDFS log lines into PostgreSQL and grouped them into 575,061 sessions.", "Decision tree: F1 0.998 on a time-based split, 0.969 on the 710 sessions with patterns not seen in training.", "Seven groups of rules check each claim against the lines it cites and hide the ones that fail.", "On 100 failed sessions: about 75% fewer unsupported claims than the same model without the checker (estimate from 50 labelled claims).", "Ran on AWS for a short test (ECS Fargate, RDS, S3, Bedrock, CloudWatch): 54 ms median to check a session.", "Starts with one Docker Compose command; GitHub Actions runs 105 tests on every push."],
       links: [["GitHub", "https://github.com/DarkMatter1217/logproof"], ["Read more", "#logproof"]] },
-    { id: "rolefinder", title: "Role Finder: Co-op Postings Ranked Against a Resume", label: "Own project · Dec 2026", cat: ["app", "ml", "llm"],
+    { id: "coopsift", title: "CoopSift: Co-op Postings Ranked Against a Resume", label: "Own project · Dec 2026", cat: ["app", "ml", "llm"],
       metric: "307 employers' job lists",
       short: "Reads the job lists of 307 employers, ranks co-op and internship postings against a resume, and shows the sentence in the posting behind every point.",
       tags: ["Python", "FastAPI", "React", "PostgreSQL", "MCP", "Ollama", "Azure", "Bicep", "Power BI"],
@@ -954,11 +954,11 @@
   ];
 
   var skills = [
-    ["Languages", [["Python", ["ara", "logproof", "rolefinder", "verify", "dexor", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof", "rolefinder"]], ["TypeScript", ["shelter", "rolefinder"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
-    ["LLMs and retrieval", [["RAG", ["ara", "meow"]], ["AI agents", ["ara"]], ["Prompt engineering", ["verify"]], ["LLM evaluation", ["ara", "logproof", "rolefinder", "verify"]], ["MCP servers", ["rolefinder"]], ["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["LangSmith", null, true], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
-    ["Machine learning and data", [["scikit-learn", ["logproof", "rolefinder", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["ETL pipelines", ["logproof", "rolefinder"]], ["Data quality checks", ["rolefinder"]], ["Power BI", ["rolefinder"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["PySpark", null, true], ["Tableau", null, true], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"], ["seaborn", null, true], ["Microsoft Excel", null, true]]],
-    ["Web and databases", [["FastAPI", ["logproof", "rolefinder"]], ["REST APIs", ["logproof", "rolefinder"]], ["React", ["shelter", "rolefinder"]], ["Vite", ["rolefinder"]], ["Express", ["shelter"]], ["Streamlit", ["quora", "meow"]], ["Chainlit", ["ara"]], ["Flask"], ["PostgreSQL", ["logproof", "rolefinder"]], ["MongoDB", ["shelter"]], ["MySQL"], ["SQLite", ["rolefinder"]], ["SQLAlchemy", ["rolefinder"]]]],
-    ["Cloud and delivery", [["AWS", ["logproof"]], ["Azure", ["rolefinder"]], ["Bicep", ["rolefinder"]], ["Docker", ["logproof", "rolefinder", "dexor", "a1a", "a1b"]], ["Docker Compose", ["logproof", "shelter"]], ["CI/CD", null, true], ["GitHub Actions", ["logproof", "rolefinder"]], ["Vercel", ["shelter"]], ["pytest", ["logproof", "rolefinder"]], ["Vitest", ["rolefinder"]], ["Git"], ["Jupyter", null, true]]]
+    ["Languages", [["Python", ["ara", "logproof", "coopsift", "verify", "dexor", "meow", "a1a", "a1b", "spark", "quora", "senti", "house"]], ["SQL", ["logproof", "coopsift"]], ["TypeScript", ["shelter", "coopsift"]], ["Bash", ["logproof"]], ["C++"], ["C"]]],
+    ["LLMs and retrieval", [["RAG", ["ara", "meow"]], ["AI agents", ["ara"]], ["Prompt engineering", ["verify"]], ["LLM evaluation", ["ara", "logproof", "coopsift", "verify"]], ["MCP servers", ["coopsift"]], ["LangGraph", ["ara"]], ["LangChain", ["meow", "a1b"]], ["LangSmith", null, true], ["FAISS", ["ara", "a1b"]], ["Pinecone", ["meow"]], ["sentence-transformers", ["ara"]], ["Hugging Face", ["ara", "a1b", "spark"]], ["TinyLlama", ["a1b", "spark"]], ["LoRA (PEFT)", ["spark"]], ["PyTorch", ["spark"]], ["Ollama", ["logproof", "verify"]]]],
+    ["Machine learning and data", [["scikit-learn", ["logproof", "coopsift", "quora", "senti", "house"]], ["MLflow", ["logproof"]], ["ETL pipelines", ["logproof", "coopsift"]], ["Data quality checks", ["coopsift"]], ["Power BI", ["coopsift"]], ["Drain3", ["logproof"]], ["pandas", ["quora", "senti", "house"]], ["NumPy", ["quora", "house"]], ["PySpark", null, true], ["Tableau", null, true], ["NLTK", ["senti"]], ["Tesseract OCR", ["meow"]], ["PyMuPDF", ["a1a"]], ["SciPy"], ["Matplotlib"], ["seaborn", null, true], ["Microsoft Excel", null, true]]],
+    ["Web and databases", [["FastAPI", ["logproof", "coopsift"]], ["REST APIs", ["logproof", "coopsift"]], ["React", ["shelter", "coopsift"]], ["Vite", ["coopsift"]], ["Express", ["shelter"]], ["Streamlit", ["quora", "meow"]], ["Chainlit", ["ara"]], ["Flask"], ["PostgreSQL", ["logproof", "coopsift"]], ["MongoDB", ["shelter"]], ["MySQL"], ["SQLite", ["coopsift"]], ["SQLAlchemy", ["coopsift"]]]],
+    ["Cloud and delivery", [["AWS", ["logproof"]], ["Azure", ["coopsift"]], ["Bicep", ["coopsift"]], ["Docker", ["logproof", "coopsift", "dexor", "a1a", "a1b"]], ["Docker Compose", ["logproof", "shelter"]], ["CI/CD", null, true], ["GitHub Actions", ["logproof", "coopsift"]], ["Vercel", ["shelter"]], ["pytest", ["logproof", "coopsift"]], ["Vitest", ["coopsift"]], ["Git"], ["Jupyter", null, true]]]
   ];
   var byId = {}; projects.forEach(function (p) { byId[p.id] = p; });
 
@@ -1111,7 +1111,7 @@
       ["2026-11", "Verify Before You Link", "project"],
       ["2026-11", "LogProof", "project", "LogProof"],
       ["2026-12", "DeXOR paper check (team of 2)", "project"],
-      ["2026-12", "Role Finder", "project"]
+      ["2026-12", "CoopSift", "project"]
     ];
     var MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), TYPE = { project: "Project", job: "Job", study: "Study or volunteering" };
     var FILL = { project: "#a855f7", job: "#e76624", study: "#1fa5c4" }, BG = "#0a0811";
